@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblia de marca</title>
+<!-- Maqueta «sobria editorial» de la skill biblia-de-marca v1.1. Solo se cambia el bloque entre DATOS-INICIO y DATOS-FIN. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{--papel:#f6f5f1;--tinta:#151515;--suave:#555;--linea:#dcdcd8;--linea-fuerte:#8a8a86;--acento:#333;--sobre-acento:#fff;--acento-texto:#333;--acento-grande:#333;--banda:#151515;--sobre-banda:#fff;--f-tit:Georgia,Cambria,serif;--f-txt:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--f-txt);font-size:17px;line-height:1.6;font-synthesis:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-wrap:break-word}
+h1,h2,h3,p,figure,blockquote{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+img{max-width:100%}
+.negocio,.esp-muestra,h2,h3.sub,.frase p{overflow-wrap:normal;word-break:normal;hyphens:manual}
+.negocio,.esp-muestra{font-weight:400}
+.cita{font-family:var(--f-txt);font-size:.72rem;font-weight:600;letter-spacing:.04em;color:var(--suave);white-space:nowrap;margin-left:.45em;font-variant-numeric:tabular-nums;font-style:normal;text-transform:none}
+.logo{display:block;max-height:76px;max-width:190px;width:auto;height:auto;object-fit:contain}
+.aviso-plantilla{margin:0;padding:10px 16px;background:var(--tinta);color:var(--papel);font:600 14px/1.4 system-ui,sans-serif}
+.error-datos{max-width:640px;margin:48px auto;padding:0 16px;font:16px/1.5 system-ui,sans-serif}
+.cargando{padding:48px 16px;color:var(--suave)}
+pre.resumen{white-space:pre-wrap;overflow-wrap:break-word;font-family:var(--f-txt);font-size:.95rem;line-height:1.6;margin:0}
+.copiar{font-family:var(--f-txt);cursor:pointer}
+.par-ej{display:inline-grid;place-items:center;width:3.25rem;height:2.4rem;font-family:var(--f-tit);font-size:1.15rem;line-height:1;border:1px solid var(--linea)}
+.par-ratio{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.esp-abc{overflow-wrap:anywhere}
+.pares-tit{font-weight:600;font-size:.92rem;margin:1.75rem 0 .35rem}
+.pares-resto{margin-top:1.5rem}
+.pares-resto summary{cursor:pointer;font-weight:600;font-size:.92rem;padding:.4rem 0}
+.pares-resto[open] summary{margin-bottom:.35rem}
+.nota.oficio{margin:1.5rem 0 0}
+:focus-visible{outline:2px solid var(--acento-texto);outline-offset:3px}
+.pareja-2 .negocio,.pareja-7 .negocio,.pareja-10 .negocio,.pareja-2 h2,.pareja-7 h2,.pareja-10 h2{text-transform:none!important}
+@media print{
+  @page{size:A4;margin:16mm 15mm 18mm}
+  :root{--papel:#fff!important;--tinta:#111!important;--suave:#4a4a4a!important;--linea:#d4d4d4!important;--linea-fuerte:#8c8c8c!important;--acento-texto:#111!important;--acento-grande:#111!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:10.5pt;line-height:1.45;background:#fff}
+  .copiar,.aviso-plantilla,.cargando{display:none!important}
+  .sec-cab,h3{break-after:avoid;page-break-after:avoid}
+  li,figure,blockquote,.muestra,.par,.especimen,.palabras,.respaldo{break-inside:avoid;page-break-inside:avoid}
+  .sec{break-before:auto}
+  #color{break-before:page;page-break-before:always}
+  .respaldo{display:none!important}
+  .pares-resto{display:none!important}
+  .prohib li,.reglas li,.lista li{padding-top:2.5mm!important;padding-bottom:2.5mm!important}
+}
+
+/* Sobria editorial: una columna de lectura, márgenes anchos, filetes finos, la letra de titulares manda. */
+#biblia{max-width:1160px;margin:0 auto;padding:0 clamp(16px,5vw,64px)}
+.portada{padding:clamp(40px,9vw,112px) 0 clamp(48px,8vw,96px)}
+.marca{margin-bottom:clamp(48px,10vw,120px)}
+.kicker{font-size:.74rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--acento-texto);margin-bottom:1.4rem}
+.negocio{font-family:var(--f-tit);font-size:clamp(2.75rem,9.5vw,7.75rem);line-height:.98;letter-spacing:-.025em;max-width:13ch}
+.meta{margin-top:2.25rem;font-size:.95rem;color:var(--suave)}
+.leyenda{margin-top:.4rem;font-size:.85rem;color:var(--suave);max-width:54ch}
+.sec{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;padding:clamp(48px,8vw,104px) 0;border-top:1px solid var(--tinta)}
+.num{display:block;font-size:.74rem;font-weight:600;letter-spacing:.18em;color:var(--acento-texto);margin-bottom:.7rem}
+h2{font-family:var(--f-tit);font-weight:400;font-size:clamp(1.65rem,3vw,2.15rem);line-height:1.08;letter-spacing:-.012em}
+.sec-cuerpo{max-width:690px;min-width:0}
+.frase p{font-family:var(--f-tit);font-size:clamp(1.8rem,4.4vw,3.1rem);line-height:1.13;letter-spacing:-.018em;margin-bottom:.9rem}
+.lista li{padding:1.05rem 0;border-bottom:1px solid var(--linea)}
+.lista li:first-child{padding-top:0}
+.item-titulo{display:block;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--suave);margin-bottom:.3rem}
+.item-texto{font-size:1.06rem}
+.reglas{counter-reset:r}
+.reglas li,.prohib li{display:grid;grid-template-columns:2.6rem minmax(0,1fr);padding:1rem 0;border-bottom:1px solid var(--linea)}
+.reglas li:first-child,.prohib li:first-child{padding-top:0}
+.reglas li{counter-increment:r}
+.reglas li::before,.prohib li::before{content:counter(r);font-family:var(--f-tit);font-size:1.45rem;line-height:1.1;color:var(--acento-grande)}
+.reglas .cita,.prohib .cita{grid-column:2;margin:.25rem 0 0}
+.prohib{counter-reset:r}
+.prohib li{counter-increment:r}
+.palabras{display:grid;grid-template-columns:1fr;gap:2rem;margin:3rem 0 0}
+.pal h3,h3.sub,.etq,.esp-nombre{font-family:var(--f-txt);font-size:.72rem;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--suave)}
+.pal h3{margin-bottom:.8rem}
+.pal ul{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem}
+.pal li{font-family:var(--f-tit);font-size:1.3rem;line-height:1.35}
+.pal-no li{color:var(--suave);text-decoration:line-through;text-decoration-thickness:1px}
+h3.sub{margin:3.5rem 0 1.25rem}
+.texto-nuevo{padding:0 0 2rem;margin-bottom:2rem;border-bottom:1px solid var(--linea)}
+.texto-nuevo figcaption{font-weight:600;margin-bottom:1rem}
+.etq{display:block;margin-bottom:.25rem}
+.antes{color:var(--suave);font-size:.95rem;margin-bottom:1rem}
+.despues{font-family:var(--f-tit);font-size:1.32rem;line-height:1.38;margin-bottom:.4rem}
+.texto-nuevo .cita{margin:0}
+.nota{color:var(--suave);font-size:.92rem;max-width:60ch;margin-bottom:1.75rem}
+.muestras{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:1.75rem 1rem}
+.chip{aspect-ratio:4/5;display:flex;align-items:flex-end;padding:.6rem;border:1px solid var(--linea)}
+.chip-hex{font-size:.74rem;font-weight:600;letter-spacing:.06em}
+.muestra figcaption{padding-top:.7rem}
+.m-nombre{display:block;font-weight:600;line-height:1.3}
+.m-uso,.m-origen{display:block;font-size:.8rem;line-height:1.4;color:var(--suave)}
+.contraste{margin-top:1rem}
+.pares li{display:grid;grid-template-columns:3.25rem minmax(0,1fr) auto;gap:.15rem 1rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--linea)}
+.par-ej{grid-row:span 2}
+.par-nombres{font-size:.92rem;line-height:1.3}
+.par-veredicto{grid-column:2/-1;font-size:.8rem;color:var(--suave)}
+.no-llega{border-left:3px solid var(--tinta);padding-left:.7rem!important}
+.no-llega .par-veredicto{color:var(--tinta);font-weight:600}
+.respaldo{margin-top:2.5rem}
+.respaldo li{font-size:.9rem;color:var(--suave);margin:.5rem 0;max-width:62ch}
+.especimen{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem}
+.esp-aa{display:block;font-family:var(--f-tit);font-size:clamp(6rem,17vw,11.5rem);line-height:.85;color:var(--acento-grande)}
+.esp-nombre{display:block;margin:1rem 0 .6rem}
+.esp-muestra{font-family:var(--f-tit);font-size:2.1rem;line-height:1.1}
+.esp-muestra-txt{font-size:1.1rem;margin-bottom:1rem}
+.esp-abc{font-size:.85rem;color:var(--suave)}
+.por-que{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--linea)}
+pre.resumen{padding:1.5rem;border:1px solid var(--tinta)}
+.copiar{margin-top:1.1rem;background:none;border:0;border-bottom:1px solid currentColor;padding:.2rem 0;color:var(--tinta);font-size:.9rem;font-weight:600}
+.pie{padding:2.5rem 0 4rem;border-top:1px solid var(--tinta);font-size:.8rem;color:var(--suave)}
+@media (min-width:900px){
+  .sec{grid-template-columns:250px minmax(0,1fr);gap:56px}
+  .palabras{grid-template-columns:1fr 1fr}
+  .especimen{grid-template-columns:1fr 1fr;align-items:end}
+  .marca{display:flex;justify-content:flex-end}
+}
+@media print{
+  .portada{padding:20mm 0 14mm}
+  .marca{margin-bottom:28mm}
+  .negocio{font-size:46pt!important;overflow-wrap:anywhere}
+  .sec{grid-template-columns:minmax(0,1fr);gap:4mm;padding:8mm 0}
+  h2{font-size:20pt}
+  .esp-aa{font-size:80pt}
+  .especimen{grid-template-columns:1fr 1fr}
+}
+
+</style>
+</head>
+<body>
+<main id="biblia"><p class="cargando">Abriendo la biblia…</p></main>
+<noscript><p style="padding:24px;font:16px/1.5 system-ui,sans-serif">Esta página necesita JavaScript para dibujarse. Ábrela con Chrome, Safari, Edge o Firefox.</p></noscript>
+<!--DATOS-INICIO-->
+<script type="application/json" id="datos">
+{
+ "plantilla": true,
+ "negocio": "Nombre del negocio",
+ "lugar": "Ciudad · barrio",
+ "fecha": "Fecha",
+ "maqueta_por_que": "[RELLENAR]",
+ "logo": "",
+ "frase": {
+  "texto": "Tu negocio en una frase de veinte palabras como mucho.",
+  "cita": "[P1]"
+ },
+ "no_eres": [
+  {
+   "texto": "[RELLENAR]",
+   "cita": "[P5]"
+  },
+  {
+   "texto": "[RELLENAR]",
+   "cita": "[P6]"
+  },
+  {
+   "texto": "[RELLENAR]",
+   "cita": "[P7]"
+  }
+ ],
+ "para_quien": [
+  {
+   "titulo": "Quién viene hoy",
+   "texto": "[RELLENAR]",
+   "cita": "[P9]"
+  },
+  {
+   "titulo": "A quién quieres atraer",
+   "texto": "[RELLENAR]",
+   "cita": "[P10]"
+  },
+  {
+   "titulo": "Lo que dicen de ti",
+   "texto": "[RELLENAR]",
+   "cita": "[H1]"
+  }
+ ],
+ "voz": {
+  "reglas": [
+   {
+    "texto": "[RELLENAR]",
+    "cita": "[P13]"
+   },
+   {
+    "texto": "[RELLENAR]",
+    "cita": "[P13]"
+   },
+   {
+    "texto": "[RELLENAR]",
+    "cita": "[P13]"
+   },
+   {
+    "texto": "[RELLENAR]",
+    "cita": "[P13]"
+   },
+   {
+    "texto": "[RELLENAR]",
+    "cita": "[P13]"
+   }
+  ],
+  "si": [
+   "palabra",
+   "palabra",
+   "palabra"
+  ],
+  "no": [
+   "palabra",
+   "palabra",
+   "palabra"
+  ],
+  "textos": [
+   {
+    "titulo": "Bio de Instagram",
+    "antes": "[RELLENAR]",
+    "despues": "[RELLENAR]",
+    "cita": "[H1]"
+   },
+   {
+    "titulo": "Respuesta a una reseña",
+    "antes": "[RELLENAR]",
+    "despues": "[RELLENAR]",
+    "cita": "[H1]"
+   },
+   {
+    "titulo": "Un plato de la carta",
+    "antes": "[RELLENAR]",
+    "despues": "[RELLENAR]",
+    "cita": "[H1]"
+   }
+  ]
+ },
+ "colores": [
+  {
+   "nombre": "Fondo",
+   "hex": "#F4F2EC",
+   "uso": "fondo",
+   "de_donde": "[RELLENAR]",
+   "confirmado": false,
+   "sin_foto": false
+  },
+  {
+   "nombre": "Texto",
+   "hex": "#1C1C1A",
+   "uso": "texto",
+   "de_donde": "[RELLENAR]",
+   "confirmado": false,
+   "sin_foto": false
+  },
+  {
+   "nombre": "Acento",
+   "hex": "#8A3B2E",
+   "uso": "acento",
+   "de_donde": "[RELLENAR]",
+   "confirmado": false,
+   "sin_foto": false
+  },
+  {
+   "nombre": "Apoyo",
+   "hex": "#B9B3A6",
+   "uso": "apoyo",
+   "de_donde": "[RELLENAR]",
+   "confirmado": false,
+   "sin_foto": false
+  }
+ ],
+ "letras": {
+  "pareja": 1,
+  "titulos": "Fraunces",
+  "texto": "Inter",
+  "titulos_css2": "Fraunces:wght@400;700",
+  "texto_css2": "Inter:wght@400;600",
+  "por_que": "[RELLENAR]",
+  "cita": "[P17]",
+  "alternativa": ""
+ },
+ "prohibiciones": [
+  {
+   "texto": "[RELLENAR]",
+   "cita": "[P6]"
+  },
+  {
+   "texto": "[RELLENAR]",
+   "cita": "[P6]"
+  },
+  {
+   "texto": "[RELLENAR]",
+   "cita": "[P6]"
+  },
+  {
+   "texto": "[RELLENAR]",
+   "cita": "[P6]"
+  },
+  {
+   "texto": "[RELLENAR]",
+   "cita": "[P6]"
+  },
+  {
+   "texto": "[RELLENAR]",
+   "cita": "[P6]"
+  },
+  {
+   "texto": "[RELLENAR]",
+   "cita": "[P6]"
+  },
+  {
+   "texto": "[RELLENAR]",
+   "cita": "[P6]"
+  },
+  {
+   "texto": "[RELLENAR]",
+   "cita": "[P6]"
+  },
+  {
+   "texto": "[RELLENAR]",
+   "cita": "[P6]"
+  }
+ ],
+ "resumen": "Las 15 líneas para pegar en cualquier IA.\n[RELLENAR]"
+}
+</script>
+<!--DATOS-FIN-->
+<script>window.MAQUETA = {"admiteOscuro": true, "tinte": 0.92, "romanos": false, "bandas": false};</script>
+<script>
+(function () {
+  "use strict";
+  var CONF = window.MAQUETA || {};
+  var raiz = document.getElementById("biblia");
+  var d;
+  try {
+    d = JSON.parse(document.getElementById("datos").textContent);
+  } catch (e) {
+    raiz.innerHTML = "";
+    var err = document.createElement("p");
+    err.className = "error-datos";
+    err.textContent = "El bloque de datos tiene un error y la página no se puede dibujar: " + e.message;
+    raiz.appendChild(err);
+    return;
+  }
+
+  /* ---------- Color y contraste (WCAG 2.x) ---------- */
+  function aRgb(hex) {
+    if (typeof hex !== "string") return null;
+    var h = hex.trim().replace(/^#/, "");
+    if (/^[0-9a-f]{3}$/i.test(h)) h = h.replace(/(.)/g, "$1$1");
+    if (!/^[0-9a-f]{6}$/i.test(h)) return null;
+    return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); });
+  }
+  function aHex(rgb) {
+    return "#" + rgb.map(function (v) {
+      var s = Math.round(Math.max(0, Math.min(255, v))).toString(16);
+      return s.length < 2 ? "0" + s : s;
+    }).join("");
+  }
+  function lum(rgb) {
+    var c = rgb.map(function (v) {
+      v = v / 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function ratio(a, b) {
+    var la = lum(a), lb = lum(b);
+    return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
+  }
+  function croma(rgb) { return (Math.max.apply(null, rgb) - Math.min.apply(null, rgb)) / 255; }
+  function mezcla(a, b, t) { return a.map(function (v, i) { return v + (b[i] - v) * t; }); }
+  var NEGRO = [17, 17, 17], BLANCO = [255, 255, 255];
+  function mejorBN(fondo) { return ratio(NEGRO, fondo) >= ratio(BLANCO, fondo) ? NEGRO : BLANCO; }
+  /* Acerca el color hacia negro o blanco hasta que llegue al mínimo; devuelve null si hace falta mezclar más de "tope". */
+  function ajustar(color, fondo, minimo, tope) {
+    if (ratio(color, fondo) >= minimo) return { c: color, t: 0 };
+    var destino = mejorBN(fondo);
+    for (var t = 0.05; t <= tope + 0.001; t += 0.05) {
+      var c = mezcla(color, destino, t);
+      if (ratio(c, fondo) >= minimo) return { c: c, t: t };
+    }
+    return null;
+  }
+  function fmt(r) { return r.toFixed(1).replace(".", ",") + ":1"; }
+
+  var malos = [];
+  var cols = (d.colores || []).map(function (c, i) {
+    var rgb = aRgb(c.hex);
+    if (!rgb) malos.push(c.hex || "(vacío)");
+    return { i: i, nombre: c.nombre || "Color " + (i + 1), hex: rgb ? aHex(rgb) : null, rgb: rgb,
+             uso: (c.uso || "apoyo").toLowerCase(), de_donde: c.de_donde || "", confirmado: !!c.confirmado,
+             sin_foto: !!c.sin_foto };
+  }).filter(function (c) { return c.rgb; });
+  if (!cols.length) cols = [{ nombre: "Sin color", hex: "#f4f4f1", rgb: [244, 244, 241], uso: "fondo", de_donde: "", confirmado: false }];
+
+  function porUso(u) { for (var i = 0; i < cols.length; i++) if (cols[i].uso === u) return cols[i]; return null; }
+  var masClaro = cols.slice().sort(function (a, b) { return lum(b.rgb) - lum(a.rgb); })[0];
+  var masOscuro = cols.slice().sort(function (a, b) { return lum(a.rgb) - lum(b.rgb); })[0];
+  var cFondo = porUso("fondo") || masClaro;
+  var cTexto = porUso("texto") || masOscuro;
+  var cAcento = porUso("acento") || cols.filter(function (c) { return c !== cFondo && c !== cTexto; })
+    .sort(function (a, b) { return croma(b.rgb) - croma(a.rgb); })[0] || cTexto;
+
+  var respaldo = [];
+  /* Papel: el fondo de la marca si es tranquilo; si grita, un tinte claro de él. */
+  var lf = lum(cFondo.rgb), tranquilo = croma(cFondo.rgb) < 0.35;
+  var papel;
+  if (tranquilo && lf > 0.55) papel = cFondo.rgb;
+  else if (tranquilo && lf < 0.05 && CONF.admiteOscuro) papel = cFondo.rgb;
+  else {
+    papel = mezcla(cFondo.rgb, BLANCO, CONF.tinte || 0.9);
+    respaldo.push("El fondo de la página es un tinte claro de tu " + cFondo.nombre +
+      ": tal cual, " + (tranquilo ? "es muy oscuro para leer páginas enteras" : "es tan intenso que cansa la vista") + ".");
+  }
+  /* Tinta: el color de texto de la marca; si no se lee, se oscurece (o aclara) lo justo. */
+  /* Si hay que tocarlo, se lleva a 7:1 (lectura cómoda), no al mínimo justo. */
+  var tinta = ratio(cTexto.rgb, papel) >= 4.5 ? { c: cTexto.rgb, t: 0 } : ajustar(cTexto.rgb, papel, 7, 1);
+  if (!tinta || tinta.t > 0) {
+    respaldo.push("El texto usa tu " + cTexto.nombre + (tinta && tinta.t <= 0.5 ? " algo más " +
+      (lum(papel) > 0.4 ? "oscuro" : "claro") : " cambiado por " + (lum(papel) > 0.4 ? "casi negro" : "casi blanco")) +
+      ": tal cual no llegaba a 4,5:1 sobre el fondo.");
+  }
+  tinta = tinta ? tinta.c : mejorBN(papel);
+  /* Texto secundario: lo más suave que siga pasando 4,5:1. */
+  var suave = tinta;
+  for (var t = 0.05; t <= 0.6; t += 0.05) { var s = mezcla(tinta, papel, t); if (ratio(s, papel) >= 4.6) suave = s; }
+  var linea = mezcla(tinta, papel, 0.82), lineaFuerte = mezcla(tinta, papel, 0.45);
+  /* Acento como letra: pequeño (4,5) y grande (3). Si no llega, la tinta. */
+  var acPeq = ajustar(cAcento.rgb, papel, 4.5, 0.45);
+  var acGra = ajustar(cAcento.rgb, papel, 3, 0.35);
+  if (!acPeq) respaldo.push("Tu " + cAcento.nombre + " no se lee como letra pequeña sobre el fondo: aquí va en bloques y rayas, y los textos van en el color de texto.");
+  var sobreAcento = ratio(tinta, cAcento.rgb) >= 4.5 ? tinta : ratio(papel, cAcento.rgb) >= 4.5 ? papel : mejorBN(cAcento.rgb);
+
+  var css = document.documentElement.style;
+  css.setProperty("--papel", aHex(papel));
+  css.setProperty("--tinta", aHex(tinta));
+  css.setProperty("--suave", aHex(suave));
+  css.setProperty("--linea", aHex(linea));
+  css.setProperty("--linea-fuerte", aHex(lineaFuerte));
+  css.setProperty("--acento", cAcento.hex);
+  css.setProperty("--sobre-acento", aHex(sobreAcento));
+  css.setProperty("--acento-texto", aHex(acPeq ? acPeq.c : tinta));
+  css.setProperty("--acento-grande", aHex(acGra ? acGra.c : tinta));
+  document.documentElement.classList.toggle("oscuro", lum(papel) < 0.2);
+
+  /* ---------- Letras ---------- */
+  var L = d.letras || {};
+  var SERIF = { 1: 1, 2: 1, 3: 1, 5: 1, 6: 1, 7: 1, 8: 1, 10: 1 };
+  function cargar(css2) {
+    if (!css2 || !/^[A-Za-z0-9+]+(:[a-z,]+@[0-9;.,]+)?$/.test(css2)) return;
+    var l = document.createElement("link");
+    l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=" + css2 + "&display=swap";
+    document.head.appendChild(l);
+  }
+  cargar(L.titulos_css2); cargar(L.texto_css2);
+  if (L.pareja) document.documentElement.classList.add("pareja-" + L.pareja);
+  document.title = "Biblia de marca" + (d.negocio ? " · " + d.negocio : "");
+  var genTit = SERIF[L.pareja] ? "Georgia, Cambria, serif" : "'Arial Narrow', Arial, sans-serif";
+  if (L.titulos) css.setProperty("--f-tit", "'" + L.titulos.replace(/'/g, "") + "', " + genTit);
+  if (L.texto) css.setProperty("--f-txt", "'" + L.texto.replace(/'/g, "") + "', system-ui, -apple-system, 'Segoe UI', sans-serif");
+
+  /* ---------- Dibujo ---------- */
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt !== undefined && txt !== null) e.textContent = txt;
+    return e;
+  }
+  function cita(c) { return c ? el("span", "cita", c) : document.createTextNode(""); }
+  /* Un hueco ([FALTA: …] o vacío) no se dibuja: en la página no se enseñan bloques vacíos. */
+  function vacio(s) { return !s || !String(s).trim() || /^\s*\[FALTA/i.test(String(s)); }
+  function llenos(items, campo) { return (items || []).filter(function (it) { return !vacio(it && it[campo || "texto"]); }); }
+  function lista(items, cls) {
+    var ul = el("ul", cls);
+    llenos(items).forEach(function (it) {
+      var li = el("li");
+      if (it.titulo) li.appendChild(el("span", "item-titulo", it.titulo));
+      li.appendChild(el("span", "item-texto", it.texto || ""));
+      li.appendChild(cita(it.cita));
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+  var NUMS = CONF.romanos ? ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"] : ["01", "02", "03", "04", "05", "06", "07", "08"];
+  var nSec = 0;
+  function seccion(titulo, id) {
+    var s = el("section", "sec");
+    s.id = id;
+    var cab = el("header", "sec-cab");
+    if (CONF.bandas) {
+      var vivos = cols.filter(function (c) { return ratio(c.rgb, papel) >= 1.25; });
+      var bnd = vivos.length ? vivos[nSec % vivos.length].rgb : tinta;
+      cab.style.setProperty("--banda", aHex(bnd));
+      cab.style.setProperty("--sobre-banda", aHex(mejorBN(bnd)));
+    }
+    cab.appendChild(el("span", "num", NUMS[nSec++]));
+    cab.appendChild(el("h2", null, titulo));
+    s.appendChild(cab);
+    var cuerpo = el("div", "sec-cuerpo");
+    s.appendChild(cuerpo);
+    raiz.appendChild(s);
+    return cuerpo;
+  }
+
+  raiz.innerHTML = "";
+  if (d.plantilla) {
+    var av = el("p", "aviso-plantilla", "Maqueta sin rellenar: la skill cambia el bloque de datos de este archivo por los del negocio.");
+    document.body.insertBefore(av, document.body.firstChild);
+  }
+
+  /* Portada */
+  var por = el("header", "portada");
+  var marca = el("div", "marca");
+  if (d.logo) {
+    var img = el("img", "logo");
+    img.alt = "Logo de " + (d.negocio || "el negocio");
+    img.src = d.logo;
+    img.onerror = function () { img.remove(); };
+    marca.appendChild(img);
+  }
+  por.appendChild(marca);
+  por.appendChild(el("p", "kicker", "Biblia de marca"));
+  por.appendChild(el("h1", "negocio", d.negocio || "Nombre del negocio"));
+  por.appendChild(el("p", "meta", [d.lugar, d.fecha, "versión 1"].filter(Boolean).join(" · ")));
+  por.appendChild(el("p", "leyenda", "Cada regla dice de dónde sale: [H] es lo que se ve de ti en internet y en tus fotos; [P], lo que contestaste a las preguntas; [D], lo que me dijiste aparte."));
+  raiz.appendChild(por);
+
+  /* 1 · Frase */
+  var c1 = seccion("Tu negocio en una frase", "frase");
+  var bq = el("blockquote", "frase");
+  bq.appendChild(el("p", null, (d.frase && d.frase.texto) || ""));
+  bq.appendChild(cita(d.frase && d.frase.cita));
+  c1.appendChild(bq);
+
+  /* 2 · Lo que NO eres */
+  seccion("Lo que no eres", "no-eres").appendChild(lista(d.no_eres, "lista lista-no"));
+
+  /* 3 · Para quién */
+  seccion("Para quién", "para-quien").appendChild(lista(d.para_quien, "lista lista-quien"));
+
+  /* 4 · La voz */
+  var v = d.voz || {};
+  var c4 = seccion("La voz", "voz");
+  var ol = el("ol", "reglas");
+  llenos(v.reglas).forEach(function (r) {
+    var li = el("li");
+    li.appendChild(el("span", "item-texto", r.texto || ""));
+    li.appendChild(cita(r.cita));
+    ol.appendChild(li);
+  });
+  c4.appendChild(ol);
+  var pal = el("div", "palabras");
+  [["si", "Palabras sí"], ["no", "Palabras no"]].forEach(function (p) {
+    var b = el("div", "pal pal-" + p[0]);
+    b.appendChild(el("h3", null, p[1]));
+    var u = el("ul");
+    (v[p[0]] || []).forEach(function (w) { u.appendChild(el("li", null, w)); });
+    b.appendChild(u);
+    pal.appendChild(b);
+  });
+  c4.appendChild(pal);
+  /* Solo se reescribe lo que existe: sin «antes», el texto sale como «Texto nuevo», sin comparar. */
+  var textos = llenos(v.textos, "despues");
+  if (textos.length) {
+    c4.appendChild(el("h3", "sub", textos.some(function (tx) { return !vacio(tx.antes); }) ? "Tus textos, reescritos" : "Tus textos nuevos"));
+    textos.forEach(function (tx) {
+      var f = el("figure", "texto-nuevo");
+      f.appendChild(el("figcaption", null, tx.titulo || ""));
+      var hayAntes = !vacio(tx.antes);
+      if (hayAntes) {
+        var a = el("p", "antes");
+        a.appendChild(el("span", "etq", "Antes"));
+        a.appendChild(document.createTextNode(tx.antes));
+        f.appendChild(a);
+      }
+      var dp = el("p", "despues");
+      dp.appendChild(el("span", "etq", hayAntes ? "Ahora" : "Texto nuevo"));
+      dp.appendChild(document.createTextNode(tx.despues || ""));
+      f.appendChild(dp);
+      f.appendChild(cita(tx.cita));
+      c4.appendChild(f);
+    });
+  }
+
+  /* 5 · El color */
+  var c5 = seccion("El color", "color");
+  var sinConfirmar = cols.some(function (c) { return !c.confirmado; });
+  var sinFoto = cols.some(function (c) { return c.sin_foto; });
+  if (sinConfirmar) c5.appendChild(el("p", "nota", "Colores propuestos: los que digan «propuesto» esperan tu visto bueno."));
+  if (sinFoto) c5.appendChild(el("p", "nota nota-sin-foto", "Los que digan «aproximado, sin foto» salen de lo que me contaste, no de una foto: el código no es exacto. Mándame una foto de eso con luz de día y saco el tono de verdad."));
+  var mu = el("div", "muestras");
+  cols.forEach(function (c) {
+    var m = el("figure", "muestra");
+    var chip = el("div", "chip");
+    chip.style.background = c.hex;
+    chip.style.color = aHex(mejorBN(c.rgb));
+    chip.appendChild(el("span", "chip-hex", (c.sin_foto ? "≈ " : "") + c.hex.toUpperCase()));
+    m.appendChild(chip);
+    var fc = el("figcaption");
+    fc.appendChild(el("span", "m-nombre", c.nombre));
+    fc.appendChild(el("span", "m-uso", c.uso + (c.confirmado ? "" : " · propuesto") + (c.sin_foto ? " · aproximado, sin foto" : "")));
+    if (c.de_donde) fc.appendChild(el("span", "m-origen", c.de_donde));
+    m.appendChild(fc);
+    mu.appendChild(m);
+  });
+  c5.appendChild(mu);
+  /* Contraste por pares */
+  var pares = [];
+  for (var i = 0; i < cols.length; i++) for (var j = i + 1; j < cols.length; j++) {
+    var A = cols[i], B = cols[j];
+    var claro = lum(A.rgb) >= lum(B.rgb) ? A : B, osc = claro === A ? B : A;
+    pares.push({ f: claro, t: osc, r: ratio(A.rgb, B.rgb) });
+  }
+  pares.sort(function (a, b) { return b.r - a.r; });
+  /* Se enseñan las 3 que mejor se leen y todas las que no llegan; las demás que se leen, plegadas. */
+  var llegan = pares.filter(function (p) { return p.r >= 4.5; });
+  var noLlegan = pares.filter(function (p) { return p.r < 4.5; });
+  var mejores = llegan.slice(0, 3), resto = llegan.slice(3);
+  var bc = el("div", "contraste");
+  bc.appendChild(el("h3", "sub", "¿Se lee una letra sobre la otra?"));
+  bc.appendChild(el("p", "nota", "Mínimo de lectura: 4,5 a 1. De tus " + pares.length + " parejas de colores, " + llegan.length +
+    " llegan y " + noLlegan.length + " no."));
+  function listaPares(ps) {
+    var ul = el("ul", "pares");
+    ps.forEach(function (p) {
+      var li = el("li", "par " + (p.r >= 4.5 ? "llega" : "no-llega"));
+      var ej = el("span", "par-ej", "Aa");
+      ej.style.background = p.f.hex; ej.style.color = p.t.hex;
+      li.appendChild(ej);
+      li.appendChild(el("span", "par-nombres", p.t.nombre + " sobre " + p.f.nombre));
+      li.appendChild(el("span", "par-ratio", fmt(p.r)));
+      li.appendChild(el("span", "par-veredicto", p.r >= 4.5 ? "Se lee" : p.r >= 3 ? "No llega: solo letra muy grande" : "No llega"));
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+  if (!pares.length) bc.appendChild(el("p", "nota", "Hace falta más de un color para comprobar parejas."));
+  if (mejores.length) {
+    bc.appendChild(el("p", "pares-tit", mejores.length === 1 ? "La que mejor se lee: para texto" : "Las " + mejores.length + " que mejor se leen: para texto"));
+    bc.appendChild(listaPares(mejores));
+  }
+  if (noLlegan.length) {
+    bc.appendChild(el("p", "pares-tit", "Las que no llegan: para fondos y detalles, no para texto"));
+    bc.appendChild(listaPares(noLlegan));
+  }
+  if (resto.length) {
+    var pl = el("details", "pares-resto");
+    pl.appendChild(el("summary", null, resto.length === 1 ? "Ver la otra pareja que se lee" : "Ver las otras " + resto.length + " parejas que se leen"));
+    pl.appendChild(listaPares(resto));
+    bc.appendChild(pl);
+  }
+  if (malos.length) respaldo.push("No he podido leer estos colores (no son un código válido): " + malos.join(", ") + ".");
+  if (respaldo.length) {
+    var rp = el("div", "respaldo");
+    rp.appendChild(el("h3", "sub", "Cómo se ha ajustado esta página"));
+    var ru = el("ul");
+    respaldo.forEach(function (r) { ru.appendChild(el("li", null, r)); });
+    rp.appendChild(ru);
+    bc.appendChild(rp);
+  }
+  c5.appendChild(bc);
+
+  /* 6 · Las letras */
+  var c6 = seccion("Las letras", "letras");
+  var esp = el("div", "especimen");
+  var et = el("div", "esp-tit");
+  et.appendChild(el("span", "esp-aa", "Aa"));
+  et.appendChild(el("span", "esp-nombre", (L.titulos || "Titulares") + " · titulares"));
+  et.appendChild(el("p", "esp-muestra", d.negocio || "Nombre del negocio"));
+  esp.appendChild(et);
+  var ex = el("div", "esp-txt");
+  ex.appendChild(el("span", "esp-nombre", (L.texto || "Texto") + " · texto"));
+  ex.appendChild(el("p", "esp-muestra-txt", (d.frase && d.frase.texto) || "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ abcdefghijklmnñopqrstuvwxyz 0123456789 ¿? ¡!"));
+  ex.appendChild(el("p", "esp-abc", "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ · abcdefghijklmnñopqrstuvwxyz · 0123456789 · ¿?¡!"));
+  esp.appendChild(ex);
+  c6.appendChild(esp);
+  var pq = el("p", "por-que");
+  /* Si el negocio ya tiene sus letras, son las oficiales ("pareja": 0) y la de la lista va como alternativa. */
+  pq.appendChild(document.createTextNode((L.pareja ? "Pareja " + L.pareja + ". " : "Tus letras de siempre. ") + (L.por_que || "")));
+  pq.appendChild(cita(L.cita));
+  c6.appendChild(pq);
+  if (!vacio(L.alternativa)) c6.appendChild(el("p", "nota alternativa", L.alternativa));
+
+  /* 7 · Prohibiciones: hasta 10, cada una suya. Las normas de oficio van en un pie fijo que no cuenta. */
+  var prohs = llenos(d.prohibiciones);
+  var c7 = seccion(prohs.length === 1 ? "Tu prohibición" : prohs.length ? "Tus " + prohs.length + " prohibiciones" : "Tus prohibiciones", "prohibiciones");
+  var op = el("ol", "prohib");
+  prohs.forEach(function (p) {
+    var li = el("li");
+    li.appendChild(el("span", "item-texto", p.texto || ""));
+    li.appendChild(cita(p.cita));
+    op.appendChild(li);
+  });
+  c7.appendChild(op);
+  c7.appendChild(el("p", "nota oficio", "Y las de cualquier negocio, que no cuentan en tu lista: no se inventan horarios, precios, platos, premios ni opiniones de clientes, y no se publica nada que no hayas leído tú."));
+
+  /* 8 · Resumen */
+  var c8 = seccion("El resumen para pegar", "resumen");
+  c8.appendChild(el("p", "nota", "Pégalo en las instrucciones de ChatGPT, en Canva o en cualquier IA antes de pedirle algo."));
+  var pre = el("pre", "resumen", d.resumen || "");
+  c8.appendChild(pre);
+  var bt = el("button", "copiar", "Copiar el resumen");
+  bt.type = "button";
+  bt.addEventListener("click", function () {
+    function hecho() { bt.textContent = "Copiado"; setTimeout(function () { bt.textContent = "Copiar el resumen"; }, 2000); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(pre.textContent).then(hecho, sel);
+    else sel();
+    function sel() {
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { document.execCommand("copy"); hecho(); } catch (e) { bt.textContent = "Seleccionado: pulsa Ctrl+C"; }
+    }
+  });
+  c8.appendChild(bt);
+
+  var pie = el("footer", "pie");
+  pie.appendChild(el("p", null, "[H#] = HUELLA.md · [P#] y [D#] = RESPUESTAS.md · " + (d.maqueta_por_que || "")));
+  raiz.appendChild(pie);
+
+  /* Que el nombre nunca se salga de la pantalla */
+  function encajar() {
+    document.querySelectorAll(".negocio, .esp-muestra, h2, h3.sub, .frase p").forEach(function (h) {
+      h.style.fontSize = "";
+      var tam = parseFloat(getComputedStyle(h).fontSize), n = 0;
+      while (h.scrollWidth > h.clientWidth + 1 && tam > 18 && n++ < 60) { tam *= 0.94; h.style.fontSize = tam + "px"; }
+    });
+  }
+  encajar();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(encajar);
+  var to; window.addEventListener("resize", function () { clearTimeout(to); to = setTimeout(encajar, 120); });
+})();
+
+</script>
+</body>
+</html>

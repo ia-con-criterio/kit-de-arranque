@@ -1,0 +1,18 @@
+{
+  "name": "kit-de-arranque",
+  "description": "Enséñale tu negocio a la IA una vez: quién eres, qué vendes y cómo trabajas.",
+  "owner": {
+    "name": "Roman Ternavsky (@r.ternavsky)"
+  },
+  "plugins": [
+    {
+      "name": "kit-de-arranque",
+      "source": "./",
+      "description": "Enséñale tu negocio a la IA una vez: quién eres, qué vendes y cómo trabajas.",
+      "author": {
+        "name": "Roman Ternavsky (@r.ternavsky)"
+      },
+      "category": "productivity"
+    }
+  ]
+}
