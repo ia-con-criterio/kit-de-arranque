@@ -47,4 +47,9 @@ Y una carpeta que cada chat nuevo lee sola. Le dices «ha cambiado el horario» 
 - **No guarda** cuentas, sueldos, contraseñas ni datos de clientes.
 - Lo que escribes lo procesa Claude, como cualquier conversación.
 
+## Es seguro
+Solo texto: instrucciones que puedes leer aquí mismo. No lleva programas, ni órdenes que se ejecuten solas, ni
+conexiones a otros servicios. Qué hace, qué no hace nunca y cómo se comprueba cada versión: [`SECURITY.md`](SECURITY.md).
+Los cambios, en [`CHANGELOG.md`](CHANGELOG.md).
+
 ¿Te atascas o prefieres que te lo monte yo? Escríbeme por Instagram: @r.ternavsky.
