@@ -121,6 +121,7 @@ Los ejemplos «Floja» y «Buena» son de negocios inventados y sirven **solo pa
 - Repregunta: «¿Cómo te pide la gente lo que más sale?»
 
 **P15. Pega un mensaje tuyo de verdad: un WhatsApp a un cliente o a un proveedor, o una publicación tuya que te guste.**
+- Antes de pegarlo: cambia los nombres, teléfonos y direcciones por [CLIENTE], [TELÉFONO] o [DIRECCIÓN]. Díselo así.
 - Para qué: una muestra real de cómo escribe. Es la mejor prueba de su voz.
 - Floja: un texto que escribió una IA o una agencia. (Si lo parece, pregunta: «¿Esto lo escribiste tú?».)
 - Buena: «Mañana no hay pescado, la lonja cerró. Os guardo las sardinas para el viernes, que vienen buenas.»

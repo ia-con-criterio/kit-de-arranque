@@ -36,7 +36,8 @@ Y una carpeta que cada chat nuevo lee sola. Le dices «ha cambiado el horario» 
    ```
    /plugin install kit-de-arranque@kit-de-arranque
    ```
-   Si todo va bien, lo dice en inglés: «Successfully installed». Si sale otra cosa, copia lo que pone y mándamelo.
+   Si se abre una ficha del kit, pulsa **Install** y confirma. Si todo va bien, lo dice en inglés: «Successfully installed».
+   Si sale otra cosa, copia lo que pone y mándamelo.
 4. **Escribe «empezamos mi negocio»** y contesta. Puedes dejarlo a medias: al volver, escribe «seguimos».
 
 ## Lo que conviene saber
