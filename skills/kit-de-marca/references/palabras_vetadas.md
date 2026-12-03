@@ -1,10 +1,10 @@
 # Palabras vetadas
 
-Valen para todo texto que escribes para el negocio: las reglas de la biblia, la bio, las respuestas a reseñas, la
+Valen para todo texto que escribes para el negocio: las reglas del kit de marca, la bio, las respuestas a reseñas, la
 carta, el resumen para pegar, las mejoras y cualquier pieza que se pida después.
 
 **Dónde sí se pueden escribir:**
-- **Nombradas para vetarlas**, en la lista «Palabras no» y en las prohibiciones de la biblia («Nada de "experiencia
+- **Nombradas para vetarlas**, en la lista «Palabras no» y en las prohibiciones del kit de marca («Nada de "experiencia
   única"»). Ahí no se usan: se prohíben.
 - **En boca de un cliente**, entre comillas y con su fuente: «el mejor cocido de la zona» [H12]. Si lo dice el dueño
   en sus respuestas, se puede citar como suyo [P#], pero no se usa en los textos nuevos.
@@ -42,7 +42,7 @@ justo lo que el dueño quiere dejar de parecer.
 - ¡Ven a probarlo!, ¿A qué esperas?
 
 ## 3 · Tics de formato
-- **Emojis**: ninguno en la biblia ni en la página. En la bio y en piezas, solo si el dueño ya los usa en sus
+- **Emojis**: ninguno en el kit de marca ni en la página. En la bio y en piezas, solo si el dueño ya los usa en sus
   mensajes reales [P15], y como mucho uno.
 - **Exclamaciones en fila** (¡¡!!) y mayúsculas para gritar.
 - **Tres adjetivos seguidos** («fresco, sabroso y cercano»).

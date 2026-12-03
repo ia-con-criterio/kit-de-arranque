@@ -12,7 +12,7 @@ se apunta abajo, en «Lo que no he podido comprobar», como pregunta y no como m
 ## No entran
 - Consejos de manual que valen para cualquiera («publica más a menudo», «usa hashtags», «haz vídeos»).
 - Promesas de resultados: seguidores, ventas, puestos en Google. Nadie puede prometerlos.
-- Comprar herramientas, contratar una agencia o rehacer el logo. Esta biblia no va de eso.
+- Comprar herramientas, contratar una agencia o rehacer el logo. Este kit de marca no va de eso.
 - Cifras que no salen de la huella. Si una cifra no se ha contado, no se escribe.
 
 ## El orden
@@ -26,7 +26,7 @@ se apunta abajo, en «Lo que no he podido comprobar», como pregunta y no como m
    Si una de las tres no tiene huella (no hay ficha de Google, no hay reseñas), se dice y se pasa a la siguiente.
 2. Después, el resto, de más impacto a menos.
 3. **Las contradicciones entre la huella y el dueño también son mejoras** (el horario de la ficha no es el que dice
-   él, la ficha vende un plato que él dice que no es lo suyo). En la biblia manda lo que dice él; aquí va el arreglo:
+   él, la ficha vende un plato que él dice que no es lo suyo). En el kit de marca manda lo que dice él; aquí va el arreglo:
    **La prueba:** «Tu ficha dice X [H#] y tú dices Y [P#]: corrígelo.»
 
 ## Impacto y esfuerzo
@@ -49,7 +49,7 @@ Cópiala tal cual:
 1. [paso con el nombre exacto del botón, si se conoce; si no se conoce, «busca la opción de…»]
 2. …
 **Texto para pegar:**
-> [el texto final, con la voz de la biblia, que respeta el límite de caracteres del sitio]
+> [el texto final, con la voz del kit de marca, que respeta el límite de caracteres del sitio]
 - [ ] Hecho
 ```
 

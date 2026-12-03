@@ -4,8 +4,8 @@ El Kit de arranque es un plugin de Claude Code **hecho solo de texto**. Todo lo 
 puedes leerlos aquí mismo antes de instalarlo.
 
 ## Qué hay dentro
-- **Dos skills de instrucciones** (archivos `.md`): `mi-negocio` y `biblia-de-marca`, con sus guías en `references/`.
-- **Tres maquetas `.html`** (`skills/biblia-de-marca/assets/`) para ver tu biblia en el navegador. Solo cargan letras de
+- **Dos skills de instrucciones** (archivos `.md`): `mi-negocio` y `kit-de-marca`, con sus guías en `references/`.
+- **Tres maquetas `.html`** (`skills/kit-de-marca/assets/`) para ver tu kit de marca en el navegador. Solo cargan letras de
   Google Fonts.
 - **Nada más.** No hay programas ni scripts, ni hooks (órdenes que se ejecutan solas), ni servidores MCP, ni
   dependencias, ni claves.

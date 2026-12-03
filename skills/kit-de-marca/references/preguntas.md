@@ -18,7 +18,7 @@ Cómo se usan:
   dictado del Mac). Las faltas del dictado no importan.
 
 Los ejemplos «Floja» y «Buena» son de negocios inventados y sirven **solo para que tú juzgues** si la respuesta vale.
-**Nunca se le enseñan al dueño ni se copian en la biblia.**
+**Nunca se le enseñan al dueño ni se copian en el kit de marca.**
 
 ---
 
@@ -45,7 +45,7 @@ Los ejemplos «Floja» y «Buena» son de negocios inventados y sirven **solo pa
 - Repregunta: «¿Qué te dijo la última persona que vino porque se lo recomendaron?»
 
 **P4. ¿Qué no cambiarías aunque te costara dinero?**
-- Para qué: lo innegociable. Se convierte en regla de la biblia.
+- Para qué: lo innegociable. Se convierte en regla del kit de marca.
 - Floja: «La calidad.» (Palabra de folleto: no vale.)
 - Buena: «Las croquetas se hacen cada mañana. Si se acaban a la una, se acaban.»
 - Repregunta: «¿Qué te han propuesto cambiar para ahorrar? ¿Por qué dijiste que no?»
@@ -65,7 +65,7 @@ Los ejemplos «Floja» y «Buena» son de negocios inventados y sirven **solo pa
 - Repregunta: «¿Qué te pidió un cliente la última vez que le dijiste que no?»
 
 **P7. ¿Qué tres cosas de tu carta o de tu servicio te definen? ¿Y cuál está ahí pero no te representa?**
-- Para qué: separar el centro del relleno. Lo que no le representa no sale en la biblia.
+- Para qué: separar el centro del relleno. Lo que no le representa no sale en el kit de marca.
 - Floja: «Todo lo que hacemos nos define.»
 - Buena: «El pan de masa madre, el café de tueste claro y que no hay wifi. La tostada de aguacate está por los turistas.»
 - Repregunta: «¿Qué es lo primero que le recomiendas al que viene por primera vez?»
@@ -115,7 +115,7 @@ Los ejemplos «Floja» y «Buena» son de negocios inventados y sirven **solo pa
 - Repregunta: «¿Qué le dijiste ayer al primero que entró?»
 
 **P14. Dime tres palabras o expresiones que usáis en el local y que no usa nadie más.**
-- Para qué: las palabras «sí» de la biblia.
+- Para qué: las palabras «sí» del kit de marca.
 - Floja: «No tenemos, hablamos normal.»
 - Buena: «"Media de la casa" es media ración. "La del abuelo" es la tortilla poco cuajada. Y al cierre: "¿la última?".»
 - Repregunta: «¿Cómo te pide la gente lo que más sale?»

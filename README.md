@@ -8,7 +8,7 @@ Sin otro programa que pagar cada mes. Sin suscripción nuestra. Con el Claude qu
 ## Qué te llevas
 | Parte | Sales con |
 |---|---|
-| **Quién eres** | Tu biblia de marca: tu voz, tus colores, tus letras y lo que nunca haces |
+| **Quién eres** | Tu kit de marca: tu voz, tus colores, tus letras y lo que nunca haces |
 | **Qué vendes** | Tu carta, tus precios y tu horario, revisados por ti |
 | **Cómo trabajas** | Tu lista de apertura, la de cierre, el briefing y las normas de la casa |
 

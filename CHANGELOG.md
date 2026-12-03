@@ -1,5 +1,9 @@
 # Cambios
 
+## 0.3.0 · 3-dic-2026
+- La biblia de marca pasa a llamarse kit de marca: la skill es `kit-de-marca` y escribe `KIT_DE_MARCA.md`.
+- Si ya tenías un `BIBLIA.md`, la skill lo usa y lo renombra a `KIT_DE_MARCA.md`.
+
 ## 0.2.1 · 3-dic-2026
 - La guía avisa de que puede abrirse una ficha del kit: se pulsa «Install».
 - Alérgenos: si el dueño dice que un plato «no lleva nada», se vuelve a preguntar con la lista de los 14. Solo se apunta

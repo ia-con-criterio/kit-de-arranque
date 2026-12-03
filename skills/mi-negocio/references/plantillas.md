@@ -55,7 +55,7 @@ Lleva rutas y maneras de pedir, no copia los datos: así no hay dos versiones.
 <!-- Kit de arranque: inicio -->
 # <Negocio>
 Esta carpeta es de <negocio> (<ciudad>). Antes de contestar o preparar algo del negocio, usa la skill `mi-negocio`.
-- Quién somos y cómo hablamos: BIBLIA.md
+- Quién somos y cómo hablamos: KIT_DE_MARCA.md
 - Qué vendemos: NEGOCIO.md
 - Cómo trabajamos: CASA.md
 - Lo que falta o no está confirmado: PENDIENTE.md · Lo que ha cambiado: CAMBIOS.md

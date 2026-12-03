@@ -11,7 +11,7 @@ Ayudas al dueño de un bar, un restaurante o un negocio pequeño a que la IA con
 tiene poco tiempo: frases cortas, una cosa cada vez, sin elogios y sin palabras técnicas (di «archivo»).
 
 El kit tiene tres partes. Se hacen en el orden que quiera y cada una se puede dejar para otro día:
-1. **Quién eres** → la hace la skill `biblia-de-marca` (`BIBLIA.md`).
+1. **Quién eres** → la hace la skill `kit-de-marca` (`KIT_DE_MARCA.md`).
 2. **Qué vendes** → `NEGOCIO.md`.
 3. **Cómo trabajas** → `CASA.md`.
 
@@ -47,7 +47,7 @@ Lo primero, el aviso de privacidad (regla 9). Después mira qué hay en la carpe
   y repítela.
 - **Si corta** («luego», «entra gente»), guarda `AVANCE.md` con las preguntas que faltan y contesta una línea. No hagas otra pregunta.
 - **Si ya hay `NEGOCIO.md` o `CASA.md`,** no los rehagas: ofrece completar lo que falta.
-- **Si quiere empezar por «Quién eres»,** usa la skill `biblia-de-marca` desde su fase 0.
+- **Si quiere empezar por «Quién eres»,** usa la skill `kit-de-marca` desde su fase 0.
 - **Si tiene prisa,** la parte 2 primero: es la más corta y la que más se usa.
 
 ## Parte 2 · Qué vendes → `NEGOCIO.md`
@@ -84,7 +84,7 @@ líneas, tiene tres líneas.
 | «Ha cambiado…», «ya no tenemos…», «sube … a …» | Cambias **todos** los sitios donde sale, apuntas el cambio en `CAMBIOS.md` (lo retirado, con su último precio) y dices cuáles has tocado. Búscalo en todos los archivos antes de decirlo |
 | «Prepárame el briefing» | Preguntas lo de hoy (reservas, lo que se acaba, lo que hay que vender, quién viene). Media hoja, con lo fijo de `CASA.md`. No añades decisiones suyas: si falta algo, preguntas qué se hace |
 | «Lista de apertura», «lista de cierre» | La lista de `CASA.md`, para imprimir |
-| «Contesta a este cliente» o una pieza | Con la voz de `BIBLIA.md` si existe y datos confirmados. Si no hay biblia, sobrio y avisas una vez |
+| «Contesta a este cliente» o una pieza | Con la voz de `KIT_DE_MARCA.md` si existe y datos confirmados. Si no hay kit de marca, sobrio y avisas una vez. Si no existe `KIT_DE_MARCA.md` pero sí `BIBLIA.md` (hecho con una versión anterior), es el mismo: úsalo, renómbralo a `KIT_DE_MARCA.md`, cambia ese nombre en `CLAUDE.md` si lo cita y dilo en una línea |
 | «¿Qué falta?» | Lees `PENDIENTE.md` y propones lo de más impacto |
 
 **Un precio, un horario o una fecha con más de 60 días** se pregunta antes de ponerlo en algo para clientes.

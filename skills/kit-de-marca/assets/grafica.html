@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Biblia de marca</title>
-<!-- Maqueta «gráfica popular» de la skill biblia-de-marca v1.1. Solo se cambia el bloque entre DATOS-INICIO y DATOS-FIN. -->
+<title>Kit de marca</title>
+<!-- Maqueta «gráfica popular» de la skill kit-de-marca v1.1. Solo se cambia el bloque entre DATOS-INICIO y DATOS-FIN. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
@@ -134,7 +134,7 @@ pre.resumen{background:var(--tinta);color:var(--papel);padding:1.5rem clamp(1rem
 </style>
 </head>
 <body>
-<main id="biblia"><p class="cargando">Abriendo la biblia…</p></main>
+<main id="kit"><p class="cargando">Abriendo el kit de marca…</p></main>
 <noscript><p style="padding:24px;font:16px/1.5 system-ui,sans-serif">Esta página necesita JavaScript para dibujarse. Ábrela con Chrome, Safari, Edge o Firefox.</p></noscript>
 <!--DATOS-INICIO-->
 <script type="application/json" id="datos">
@@ -329,7 +329,7 @@ pre.resumen{background:var(--tinta);color:var(--papel);padding:1.5rem clamp(1rem
 (function () {
   "use strict";
   var CONF = window.MAQUETA || {};
-  var raiz = document.getElementById("biblia");
+  var raiz = document.getElementById("kit");
   var d;
   try {
     d = JSON.parse(document.getElementById("datos").textContent);
@@ -455,7 +455,7 @@ pre.resumen{background:var(--tinta);color:var(--papel);padding:1.5rem clamp(1rem
   }
   cargar(L.titulos_css2); cargar(L.texto_css2);
   if (L.pareja) document.documentElement.classList.add("pareja-" + L.pareja);
-  document.title = "Biblia de marca" + (d.negocio ? " · " + d.negocio : "");
+  document.title = "Kit de marca" + (d.negocio ? " · " + d.negocio : "");
   var genTit = SERIF[L.pareja] ? "Georgia, Cambria, serif" : "'Arial Narrow', Arial, sans-serif";
   if (L.titulos) css.setProperty("--f-tit", "'" + L.titulos.replace(/'/g, "") + "', " + genTit);
   if (L.texto) css.setProperty("--f-txt", "'" + L.texto.replace(/'/g, "") + "', system-ui, -apple-system, 'Segoe UI', sans-serif");
@@ -520,7 +520,7 @@ pre.resumen{background:var(--tinta);color:var(--papel);padding:1.5rem clamp(1rem
     marca.appendChild(img);
   }
   por.appendChild(marca);
-  por.appendChild(el("p", "kicker", "Biblia de marca"));
+  por.appendChild(el("p", "kicker", "Kit de marca"));
   por.appendChild(el("h1", "negocio", d.negocio || "Nombre del negocio"));
   por.appendChild(el("p", "meta", [d.lugar, d.fecha, "versión 1"].filter(Boolean).join(" · ")));
   por.appendChild(el("p", "leyenda", "Cada regla dice de dónde sale: [H] es lo que se ve de ti en internet y en tus fotos; [P], lo que contestaste a las preguntas; [D], lo que me dijiste aparte."));

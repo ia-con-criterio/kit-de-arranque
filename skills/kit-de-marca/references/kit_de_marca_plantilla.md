@@ -1,21 +1,21 @@
-# Plantilla de `BIBLIA.md` y cómo se rellena `biblia.html`
+# Plantilla de `KIT_DE_MARCA.md` y cómo se rellena `kit-de-marca.html`
 
 ## Reglas de escritura
-- **Corta y solo suya.** Que no pueda ser de otro negocio. Prueba: tapa el nombre; si podría ser del bar de enfrente,
+- **Corto y solo suyo.** Que no pueda ser de otro negocio. Prueba: tapa el nombre; si podría ser del bar de enfrente,
   esa línea sobra.
 - **Cada regla cita su origen:** `[H#]` (de `HUELLA.md`), `[P#]` o `[D#]` (de `RESPUESTAS.md`). Una regla sin cita no
   entra.
 - **Palabras vetadas fuera** (`palabras_vetadas.md`) de los textos para el negocio, salvo citando a un cliente. En
   «Palabras no» y en las prohibiciones sí se nombran: ahí es donde se vetan.
 - Frases cortas. Nada de «somos», «ofrecemos» ni «nuestra filosofía».
-- Lo que no se sabe se escribe como `[FALTA: …]` en `BIBLIA.md`. No se rellena a ojo. En `biblia.html` no sale: la
+- Lo que no se sabe se escribe como `[FALTA: …]` en `KIT_DE_MARCA.md`. No se rellena a ojo. En `kit-de-marca.html` no sale: la
   página deja fuera los bloques vacíos.
 
 ## La plantilla (copia la estructura; el contenido es solo suyo)
 
 ```markdown
-# Biblia de marca · [Nombre del negocio]
-Versión 1 · [fecha] · Hecha con tu huella (`HUELLA.md`) y tus respuestas (`RESPUESTAS.md`).
+# Kit de marca · [Nombre del negocio]
+Versión 1 · [fecha] · Hecho con tu huella (`HUELLA.md`) y tus respuestas (`RESPUESTAS.md`).
 
 ## 1. Tu negocio en una frase
 [Una frase de 20 palabras como mucho, con un dato concreto.] [P#] [H#]
@@ -73,14 +73,14 @@ opiniones de clientes, y no se publica nada que no hayas leído tú.*
 sirven; todo lo demás, igual que arriba.)
 ```
 
-## Cómo se rellena `biblia.html`
+## Cómo se rellena `kit-de-marca.html`
 
 1. **Elige la maqueta** con el bloque «Lo que ves» (P17-P20) y el humor (P16). Di cuál y por qué en una frase.
    - `sobria.html` (editorial sobria): pocas cosas, materiales nobles, local moderno o de autor, «menos es más».
    - `calida.html` (cálida tradicional): oficio, familia, madera, barrio, recetas heredadas, rótulo antiguo.
    - `grafica.html` (gráfica popular): color, calle, ruido, humor alto (P16 ≥ 4), público joven, rótulos grandes.
    Si dos encajan igual, la sobria: es la que menos se equivoca.
-2. **Copia la maqueta** de la carpeta `assets/` de esta skill y llámala `biblia.html`.
+2. **Copia la maqueta** de la carpeta `assets/` de esta skill y llámala `kit-de-marca.html`.
 3. **Cambia solo el bloque de datos**, lo que va entre `<!--DATOS-INICIO-->` y `<!--DATOS-FIN-->`. No toques nada
    más: el diseño, el contraste y la impresión dependen de ese código.
 4. Escribe el JSON con código si puedes (`json.dumps(datos, ensure_ascii=False)` y luego cambia `</` por `<\/`).
