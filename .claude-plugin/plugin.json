@@ -13,5 +13,6 @@
     "marca"
   ],
   "homepage": "https://github.com/ia-con-criterio/kit-de-arranque",
-  "repository": "https://github.com/ia-con-criterio/kit-de-arranque"
+  "repository": "https://github.com/ia-con-criterio/kit-de-arranque",
+  "license": "Apache-2.0"
 }

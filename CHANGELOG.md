@@ -12,6 +12,7 @@
   descargar).
 - Al terminar la biblia, `CLAUDE.md` apunta a ella, para que un chat nuevo la conozca.
 - El mensaje de ejemplo de la pregunta 15 se pega sin nombres, teléfonos ni direcciones.
+- Licencia Apache 2.0, ficha de seguridad (`SECURITY.md`) y este historial de cambios.
 
 ## 0.2.0 · 3-dic-2026
 - Primera versión pública: quién eres (tu biblia de marca), qué vendes (tu carta, precios y horario) y cómo trabajas (tus

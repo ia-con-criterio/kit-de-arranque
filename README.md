@@ -52,4 +52,7 @@ Solo texto: instrucciones que puedes leer aquí mismo. No lleva programas, ni ó
 conexiones a otros servicios. Qué hace, qué no hace nunca y cómo se comprueba cada versión: [`SECURITY.md`](SECURITY.md).
 Los cambios, en [`CHANGELOG.md`](CHANGELOG.md).
 
+**Licencia [Apache 2.0](LICENSE):** úsalo gratis, también en tu negocio, y adáptalo a tu casa. La licencia no da
+derecho a usar el nombre ni la marca «IA con criterio».
+
 ¿Te atascas o prefieres que te lo monte yo? Escríbeme por Instagram: @r.ternavsky.
